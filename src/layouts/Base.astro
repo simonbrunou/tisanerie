@@ -62,8 +62,8 @@ const websiteJsonLd = isHome
     <link rel="alternate" hreflang="fr" href={alternateFr} />
     <link rel="alternate" hreflang="en" href={alternateEn} />
     <link rel="alternate" hreflang="x-default" href={alternateFr} />
-    <meta name="theme-color" content="#faf6ef" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1a1d19" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fffcf8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#241e2d" media="(prefers-color-scheme: dark)" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:type" content="website" />
@@ -102,7 +102,7 @@ const websiteJsonLd = isHome
   </head>
   <body class="min-h-screen flex flex-col">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-sage-700 focus:px-4 focus:py-2 focus:text-paper">
-      {lang === 'fr' ? 'Aller au contenu' : 'Skip to content'}
+      {t(lang, 'nav.skip')}
     </a>
     <Header lang={lang} pathLocalized={pathLocalized} />
     <main id="main" class="flex-1">

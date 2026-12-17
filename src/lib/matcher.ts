@@ -1,7 +1,7 @@
 import type { HerbEntry, NeedEntry, HerbLite } from './types';
 
-export type ScoredHerb = {
-  herb: HerbLite;
+export type ScoredHerb<T = HerbLite> = {
+  herb: T;
   score: number;
   matchedBenefits: string[];
 };
@@ -37,18 +37,18 @@ export function scoreHerb(herb: ScoreableHerb, needKeys: readonly string[]): num
   return score;
 }
 
-export function rankHerbs(
-  herbs: HerbLite[],
+export function rankHerbs<T extends ScoreableHerb & { popularity: number }>(
+  herbs: readonly T[],
   needKeys: readonly string[],
   limit = 6,
-): ScoredHerb[] {
+): ScoredHerb<T>[] {
   if (needKeys.length === 0) return [];
   return herbs
     .map((herb) => ({
       herb,
       score: scoreHerb(herb, needKeys),
       matchedBenefits: needKeys.filter((k) =>
-        herb.benefits.includes(k as HerbLite['benefits'][number]),
+        herb.benefits.includes(k),
       ),
     }))
     .filter((x) => x.score > 0)
