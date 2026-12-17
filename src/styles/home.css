@@ -1,7 +1,7 @@
 .meadow {
   position: relative;
   background: var(--wash);
-  isolation: isolate;
+  z-index: 1;
 }
 .meadow::before {
   content: '';

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { homePicks, type PreviewHerb } from './homePicks';
+import { homePicks, orderNeeds, type PreviewHerb } from './homePicks';
 
 function preview(id: string, benefits: string[], popularity = 50): PreviewHerb {
   return { id, name: id, href: id, scientific: id, benefits, primaryBenefits: [], popularity };
@@ -22,4 +22,9 @@ describe('homePicks', () => {
     expect(picks).toHaveLength(6);
     expect(picks.slice(0, 3)).toEqual([herbs[1], herbs[0], herbs[2]]);
   });
+});
+
+it('shows unlisted needs after the curated choices', () => {
+  const needs = [{ id: 'new-need' }, { id: 'stress' }, { id: 'sleep' }];
+  expect(orderNeeds(needs).map(need => need.id)).toEqual(['sleep', 'stress', 'new-need']);
 });
