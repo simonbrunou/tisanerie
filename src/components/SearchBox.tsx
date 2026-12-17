@@ -14,6 +14,20 @@ export default function SearchBox({ items, placeholder }: Props) {
   const [activeIndex, setActiveIndex] = useState<number>(-1);
   const rootRef = useRef<HTMLDivElement | null>(null);
 
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    function focusSearch(event: globalThis.KeyboardEvent) {
+      if (event.key !== '/' || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.target instanceof HTMLElement &&
+        (event.target.isContentEditable || event.target.closest('input, textarea, select'))) return;
+      event.preventDefault();
+      inputRef.current?.focus();
+    }
+    window.addEventListener('keydown', focusSearch);
+    return () => window.removeEventListener('keydown', focusSearch);
+  }, []);
+
   const fuse = useMemo(
     () =>
       new Fuse(items, {
@@ -95,9 +109,14 @@ export default function SearchBox({ items, placeholder }: Props) {
       <label className="sr-only" htmlFor={inputId}>
         {placeholder}
       </label>
-      <div className="flex items-center gap-2 rounded-full border border-sage-200 bg-white/80 px-4 py-2.5 shadow-card transition focus-within:border-sage-500 dark:border-sage-800/60 dark:bg-sage-900/40">
-        <span aria-hidden="true" className="text-ink-muted">🔍</span>
+      <div className="search-field">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5 5" />
+        </svg>
         <input
+          ref={inputRef}
+          aria-keyshortcuts="/"
           id={inputId}
           type="search"
           role="combobox"
@@ -115,15 +134,16 @@ export default function SearchBox({ items, placeholder }: Props) {
             setActiveIndex(-1);
           }}
           placeholder={placeholder}
-          className="w-full bg-transparent text-sm focus:outline-none"
+          className="w-full min-w-0 bg-transparent text-base focus:outline-none"
           autoComplete="off"
         />
+        <kbd aria-hidden="true">/</kbd>
       </div>
       {expanded && (
         <ul
           id={listboxId}
           role="listbox"
-          className="absolute left-0 right-0 z-20 mt-2 max-h-80 overflow-auto rounded-2xl border border-sage-100 bg-paper/95 p-1 shadow-soft backdrop-blur dark:border-sage-800/60 dark:bg-paper-dark/95"
+          className="absolute left-0 right-0 z-20 mt-2 max-h-80 overflow-auto rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-1 shadow-soft"
         >
           {results.map((item, index) => {
             const active = index === activeIndex;
@@ -137,8 +157,8 @@ export default function SearchBox({ items, placeholder }: Props) {
                   onMouseEnter={() => setActiveIndex(index)}
                   className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm ${
                     active
-                      ? 'bg-sage-100 dark:bg-sage-800/60'
-                      : 'hover:bg-sage-100 dark:hover:bg-sage-800/60'
+                      ? 'bg-[var(--wash)]'
+                      : 'hover:bg-[var(--wash)]'
                   }`}
                 >
                   <span className="text-xl" aria-hidden="true">

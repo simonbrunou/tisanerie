@@ -10,28 +10,32 @@ interface Props {
 
 const { lang, herb } = Astro.props;
 const partKey = `part.${herb.data.part}` as const;
+const { temperatureC, timeMin, gramsPerCup } = herb.data.brewing;
+const facts = [
+  [t(lang, 'herb.temperature'), `${temperatureC} ${t(lang, 'units.celsius')}`],
+  [t(lang, 'herb.time'), `${timeMin} ${t(lang, 'units.minutes')}`],
+  [t(lang, 'herb.dose'), `${gramsPerCup.toLocaleString(lang)} ${t(lang, 'units.gramsPerCup')}`],
+  [t(lang, 'herb.part'), t(lang, partKey)],
+];
 ---
-<div class="card grid grid-cols-2 gap-4 p-6 sm:grid-cols-4">
-  <div>
-    <div class="text-xs uppercase tracking-wide text-ink-muted">{t(lang, 'herb.temperature')}</div>
-    <div class="mt-1 font-display text-2xl">
-      {herb.data.brewing.temperatureC}<span class="text-base">{t(lang, 'units.celsius')}</span>
+<dl>
+  {facts.map(([label, value]) => (
+    <div>
+      <dt class="text-sm">{label}</dt>
+      <dd class="font-display font-medium mt-1 text-xl">{value}</dd>
     </div>
-  </div>
-  <div>
-    <div class="text-xs uppercase tracking-wide text-ink-muted">{t(lang, 'herb.time')}</div>
-    <div class="mt-1 font-display text-2xl">
-      {herb.data.brewing.timeMin}<span class="text-base">{t(lang, 'units.minutes')}</span>
-    </div>
-  </div>
-  <div>
-    <div class="text-xs uppercase tracking-wide text-ink-muted">{t(lang, 'herb.dose')}</div>
-    <div class="mt-1 font-display text-2xl">
-      {herb.data.brewing.gramsPerCup}<span class="text-base">{t(lang, 'units.gramsPerCup')}</span>
-    </div>
-  </div>
-  <div>
-    <div class="text-xs uppercase tracking-wide text-ink-muted">{t(lang, 'herb.part')}</div>
-    <div class="mt-1 font-display text-xl capitalize">{t(lang, partKey)}</div>
-  </div>
-</div>
+  ))}
+</dl>
+<style>
+  dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    border-block: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    padding-block: 18px;
+    margin-block: 22px;
+  }
+  @media (min-width: 1160px), (min-width: 600px) and (max-width: 800px) {
+    dl { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>

@@ -1,17 +1,18 @@
 @import '@fontsource-variable/fraunces/index.css' layer(base);
 @import '@fontsource-variable/inter/index.css' layer(base);
 
+@import '@fontsource-variable/fraunces/wght-italic.css' layer(base);
 @import 'tailwindcss';
 
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-paper: #faf6ef;
-  --color-paper-dark: #1a1d19;
+  --color-paper: #fffcf8;
+  --color-paper-dark: #241e2d;
 
-  --color-ink: #232a24;
-  --color-ink-muted: #5a6659;
-  --color-ink-dark: #e7ebe4;
+  --color-ink: #342342;
+  --color-ink-muted: #584e60;
+  --color-ink-dark: #fff6f1;
 
   --color-sage-50: #f3f6f1;
   --color-sage-100: #e3ebdf;
@@ -121,32 +122,32 @@
 @layer base {
   :root {
     color-scheme: light;
+    --page: var(--color-paper);
+    --surface: white;
+    --accent: #704699;
+    --line: #e6deea;
+    --wash: #fff6eb;
   }
   html.dark {
     color-scheme: dark;
+    --page: var(--color-paper-dark);
+    --surface: #3e3048;
+    --accent: #d6affd;
+    --line: #594966;
+    --wash: #322539;
   }
   html {
-    background-color: var(--color-paper);
+    background-color: var(--page);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    scroll-padding-top: 96px;
   }
-  html.dark {
-    background-color: var(--color-paper-dark);
-    color: var(--color-ink-dark);
-  }
-  body {
-    background-image:
-      radial-gradient(at 15% 10%, rgba(184, 125, 24, 0.08) 0, transparent 45%),
-      radial-gradient(at 85% 90%, rgba(99, 133, 85, 0.1) 0, transparent 55%);
-    background-attachment: fixed;
-    min-height: 100vh;
-  }
-  html.dark body {
-    background-image:
-      radial-gradient(at 15% 10%, rgba(184, 125, 24, 0.08) 0, transparent 45%),
-      radial-gradient(at 85% 90%, rgba(99, 133, 85, 0.14) 0, transparent 55%);
+  button:enabled { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    html.scroll-smooth { scroll-behavior: auto; }
   }
   ::selection {
     background-color: var(--color-sage-200);
@@ -163,4 +164,20 @@
   h1 {
     font-variation-settings: 'opsz' 100, 'SOFT' 30;
   }
+}
+
+html.dark {
+  --color-ink: var(--color-ink-dark);
+  --color-ink-muted: #e2d7e8;
+}
+
+.page-width {
+  width: min(86%, 1240px);
+  margin-inline: auto;
+}
+@media (max-width: 1050px) {
+  .page-width { width: 91%; }
+}
+@media (max-width: 680px) {
+  .page-width { width: 89%; }
 }
