@@ -1,6 +1,6 @@
 // Bump CACHE on each release to invalidate old entries.
-const CACHE = 'tisanerie-v2';
-const PRECACHE = ['/offline.html', '/fr/', '/en/', '/favicon.svg', '/icon-192.png'];
+const CACHE = 'tisanerie-v3';
+const PRECACHE = ['/offline.html', '/fr/', '/en/', '/favicon.svg?v=cup', '/icon-192.png?v=cup'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
