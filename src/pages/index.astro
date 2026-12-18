@@ -1,4 +1,6 @@
 ---
+import SiteIcons from '~/components/SiteIcons.astro';
+
 // Root → redirect to preferred language. We honour Accept-Language on build-time
 // via a meta refresh that also works behind a purely static host. Social-media
 // crawlers don't follow the redirect, so this page also carries its own OG tags.
@@ -15,6 +17,7 @@ const description = 'Votre apothicaire de poche pour des tisanes bien choisies. 
   <head>
     <meta charset="utf-8" />
     <title>{title}</title>
+    <SiteIcons />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta http-equiv="refresh" content={`0; url=${frUrl}`} />
