@@ -10,7 +10,7 @@ Tisanerie is a static Astro site. Herbs/needs are JSON content collections valid
 ## Offline checks (fast, no browser)
 ```bash
 npm install
-npm run typecheck   # astro check, 0 errors expected
+npm run typecheck   # astro sync + tsc, .astro files included; exits 0
 npm run test        # vitest, uses mock data (won't catch content issues)
 npm run build       # fails if any JSON breaks the Zod schema
 ```
