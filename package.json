@@ -11,7 +11,7 @@
     "astro": "astro",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "astro check"
+    "typecheck": "astro sync && tsc --noEmit --runExternalCode"
   },
   "dependencies": {
     "@astrojs/react": "^7.0.0",
@@ -27,13 +27,13 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.9",
+    "@astrojs/ts-content-mapper": "^0.2.1",
     "@testing-library/react": "^16.3.2",
     "@types/node": "^26.0.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "jsdom": "^31.0.0",
-    "typescript": "^6.0.0",
+    "typescript": "^7.1.2",
     "vitest": "^5.0.0"
   }
 }

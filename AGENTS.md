@@ -12,7 +12,7 @@ One Node major is pinned in three files: `.nvmrc` (the Node CI runs), every `FRO
 - `npm run dev` — Astro dev server at `http://localhost:4321/fr/`
 - `npm run build` — static build to `dist/`
 - `npm run preview` — serve the built site
-- `npm run typecheck` — `astro check` (runs in CI)
+- `npm run typecheck` — `astro sync`, which generates the gitignored `.astro/types.d.ts`, then `tsc --noEmit --runExternalCode` (runs in CI). TypeScript 7.1+ reads `.astro` files through `@astrojs/ts-content-mapper`, registered in `tsconfig.json` under `contentMappers`; `--runExternalCode` lets `tsc` run that package. When every `.astro` file fails with `astro1001 … convertToTsx is not a function`, `package-lock.json` pairs `@emnapi/core` 2 with `@emnapi/runtime` 1 under `@astrojs/astro2tsx` (#168): run `npm update` to resolve the pair again, which can also update unrelated packages within their ranges
 - `npm run test` — Vitest single run (runs in CI)
 - `npm run test:watch` — Vitest watch mode
 - Run a single test file: `npx vitest run src/lib/matcher.test.ts`
