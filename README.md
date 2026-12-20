@@ -9,7 +9,7 @@ Live at **https://tisanerie.app**.
 ## Stack
 
 - [Astro 7](https://astro.build) — static site generator
-- React 18 islands for the interactive bits (need picker, fuzzy search,
+- React 19 islands for the interactive bits (need picker, fuzzy search,
   brewing timer, theme toggle)
 - Tailwind CSS for styling with a sage / cream / amber palette
 - Content collections (Zod-validated) drive the herb and need datasets
@@ -70,9 +70,9 @@ docker run --rm -p 8080:80 tisanerie  # http://localhost:8080/fr/
 
 ```
 src/
+  content.config.ts      Zod schemas for herbs + needs
   content/
-    config.ts            Zod schemas for herbs + needs
-    herbs/*.json         ~25 plant entries (bilingual)
+    herbs/*.json         one plant each (bilingual)
     needs/*.json         ~12 need entries (bilingual, with blends)
   i18n/
     fr.json, en.json     UI copy
@@ -94,7 +94,7 @@ src/
 
 Every herb and need is stored as a small JSON file with bilingual fields. To
 add a plant, drop a new `src/content/herbs/my-plant.json` that matches the
-schema in `src/content/config.ts`; the build will validate it and all pages
+schema in `src/content.config.ts`; the build will validate it and all pages
 are regenerated automatically.
 
 Informational only — not medical advice.
