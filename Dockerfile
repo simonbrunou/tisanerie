@@ -9,8 +9,9 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-# Retire this build when stock Caddy links x/net v0.64.0 and
-# klauspost/compress v1.20.2 or newer. Check both with caddy build-info.
+# Check the stock image with `docker run --rm caddy:2-alpine caddy build-info`.
+# Once it links x/net v0.64.0 or later and klauspost/compress v1.20.2 or
+# later, remove this stage, the /caddy COPY and the version test below.
 FROM caddy:2-builder-alpine AS caddy-builder
 WORKDIR /src
 COPY <<'EOF' main.go
@@ -32,7 +33,8 @@ RUN go mod init caddy \
   && setcap cap_net_bind_service=+p /caddy
 
 FROM caddy:2-alpine AS runner
-# Remove once the base includes the BusyBox and OpenSSL fixes from #173.
+# Remove this upgrade once the base ships BusyBox 1.37.0-r35 or later
+# and OpenSSL 3.5.10-r0 or later.
 RUN apk upgrade --no-cache busybox busybox-binsh ssl_client libcrypto3 libssl3
 COPY --from=caddy-builder /caddy /usr/bin/caddy
 RUN test "$(caddy version | cut -d" " -f1)" = "$CADDY_VERSION"
