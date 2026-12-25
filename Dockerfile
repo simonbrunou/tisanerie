@@ -9,11 +9,8 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-# Caddy 2.11.9 links golang.org/x/net v0.60.0 (CVE-2026-78661). This stage builds
-# the builder image's Caddy version with x/net v0.62.0 or newer, and the runner
-# stage checks that it matches the base image's. Remove this stage, and the COPY
-# of /caddy and the `RUN test` below, once
-# `docker run --rm caddy:2-alpine caddy build-info` lists x/net v0.62.0 or newer.
+# Retire this build when stock Caddy links x/net v0.64.0 and
+# klauspost/compress v1.20.2 or newer. Check both with caddy build-info.
 FROM caddy:2-builder-alpine AS caddy-builder
 WORKDIR /src
 COPY <<'EOF' main.go
@@ -28,12 +25,15 @@ import (
 func main() { caddycmd.Main() }
 EOF
 RUN go mod init caddy \
-  && go mod edit -require=github.com/caddyserver/caddy/v2@${CADDY_VERSION} -require=golang.org/x/net@v0.62.0 \
+  && go mod edit -require=github.com/caddyserver/caddy/v2@${CADDY_VERSION} \
+       -require=golang.org/x/net@v0.64.0 -require=github.com/klauspost/compress@v1.20.2 \
   && go mod tidy \
   && CGO_ENABLED=0 go build -trimpath -ldflags '-w -s' -tags nobadger,nomysql,nopgx -o /caddy . \
   && setcap cap_net_bind_service=+p /caddy
 
 FROM caddy:2-alpine AS runner
+# Remove once the base includes the BusyBox and OpenSSL fixes from #173.
+RUN apk upgrade --no-cache busybox busybox-binsh ssl_client libcrypto3 libssl3
 COPY --from=caddy-builder /caddy /usr/bin/caddy
 RUN test "$(caddy version | cut -d" " -f1)" = "$CADDY_VERSION"
 COPY Caddyfile /etc/caddy/Caddyfile
