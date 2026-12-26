@@ -7,10 +7,6 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://tisanerie.app',
   trailingSlash: 'always',
-  prefetch: {
-    defaultStrategy: 'viewport',
-    prefetchAll: false,
-  },
   vite: {
     plugins: [tailwindcss()],
   },
