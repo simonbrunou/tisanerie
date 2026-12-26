@@ -23,7 +23,7 @@ CI (`.forgejo/workflows/ci.yml`) runs the Node pin check → `npm ci` → typech
 ## Architecture
 
 ### Astro 7 static site + React islands
-Pages are `.astro`; interactive components (`NeedPicker.tsx`, `SearchBox.tsx` / `SearchResults.tsx`, `BrewingTimer.tsx`, `ThemeToggle.tsx`) are React, hydrated with `client:load`. Output is fully static — no SSR.
+Astro builds static pages from `.astro` files. Only `NeedPicker.tsx`, `SearchBox.tsx`, `SearchResults.tsx` and `BrewingTimer.tsx` use `client:load` for React hydration.
 
 ### Bilingual routing (FR default, EN second)
 `astro.config.mjs` sets `prefixDefaultLocale: true`, so even French URLs carry `/fr/`. `src/i18n/routes.ts` owns the localized URL segments (`besoins`↔`needs`, `plantes`↔`herbs`, `decouvrir`↔`discover`, `recherche`↔`search`, `a-propos`↔`about`, `proprietes`↔`properties`, `afflictions`↔`afflictions`).
@@ -62,7 +62,7 @@ Adding a herb or need is just dropping a JSON file; the build regenerates all pa
 ### Layout, SEO, SW, theme
 - `src/layouts/Base.astro` handles canonical URLs, `hreflang` alternates (via `swapLocaleInPath`), OG/Twitter tags, and the optional Cloudflare Web Analytics beacon (gated on `PUBLIC_CF_ANALYTICS_TOKEN` + `PROD`).
 - `src/lib/jsonld.ts` builds breadcrumb + entity schema.org objects; pass them to `Base.astro` via the `jsonLd` prop.
-- Dark mode: Tailwind `darkMode: 'class'`. `public/theme-init.js` sets the class pre-paint and is re-run across Astro view transitions via the `data-astro-rerun` attribute in `Base.astro` — don't remove that attribute.
+- Keep `public/theme-init.js` in the head of `Base.astro` so it can set `html.dark` before first paint. Astro renders `ThemeToggle.tsx` at build time. The script in `Header.astro` reads the class to set the button state and handles clicks.
 - Service worker: `public/sw.js` + `public/sw-register.js` provide offline fallback to `public/offline.html`. `Caddyfile` serves the SW with `Cache-Control: max-age=0, must-revalidate`, hashed `/_astro/*` assets as immutable for a year, and emits the security headers (CSP, HSTS, COOP/CORP, etc.) at the edge.
 
 ### Path alias & tests

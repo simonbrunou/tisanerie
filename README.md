@@ -9,8 +9,8 @@ Live at **https://tisanerie.app**.
 ## Stack
 
 - [Astro 7](https://astro.build) — static site generator
-- React 19 islands for the interactive bits (need picker, fuzzy search,
-  brewing timer, theme toggle)
+- React 19 islands for the need picker, fuzzy search and brewing timer
+- Astro renders the theme button at build time. The header script handles clicks.
 - Tailwind CSS for styling with a sage / cream / amber palette
 - Content collections (Zod-validated) drive the herb and need datasets
 - Self-hosted `@fontsource-variable/fraunces` + `inter` — the only runtime

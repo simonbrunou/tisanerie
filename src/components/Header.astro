@@ -40,7 +40,7 @@ const links = [
         </summary>
         <a class="panel" href={switchTarget} hreflang={other} lang={other}>{t(lang, 'language.switch')}</a>
       </details>
-      <ThemeToggle client:load labels={{ light: t(lang, 'theme.light'), dark: t(lang, 'theme.dark') }} />
+      <ThemeToggle labels={{ light: t(lang, 'theme.light'), dark: t(lang, 'theme.dark') }} />
       <details class="mobile">
         <summary aria-label={t(lang, 'nav.menu')}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -56,6 +56,10 @@ const links = [
 </header>
 
 <script>
+  import { initThemeToggle } from './initThemeToggle';
+
+  initThemeToggle();
+
   const menus = document.querySelectorAll<HTMLDetailsElement>('header details');
   document.addEventListener('click', (event) => {
     for (const menu of menus) {
