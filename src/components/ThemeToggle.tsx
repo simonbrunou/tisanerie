@@ -1,5 +1,3 @@
-import { useEffect, useState } from 'react';
-
 interface Props {
   labels: {
     light: string;
@@ -8,28 +6,15 @@ interface Props {
 }
 
 export default function ThemeToggle({ labels }: Props) {
-  const [dark, setDark] = useState<boolean>(false);
-
-  useEffect(() => {
-    setDark(document.documentElement.classList.contains('dark'));
-  }, []);
-
-  const toggle = () => {
-    const next = !dark;
-    setDark(next);
-    document.documentElement.classList.toggle('dark', next);
-    try {
-      localStorage.setItem('theme', next ? 'dark' : 'light');
-    } catch {}
-  };
-
   return (
     <button
       type="button"
-      onClick={toggle}
+      id="theme-toggle"
+      data-light-label={labels.light}
+      data-dark-label={labels.dark}
       className="grid size-10 cursor-pointer place-items-center rounded-full hover:bg-[var(--wash)]"
-      aria-label={dark ? labels.light : labels.dark}
-      aria-pressed={dark}
+      aria-label={labels.dark}
+      aria-pressed={false}
     >
       <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none"
         strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
